@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArfatX - Web Developer</title>
+  <style>
+    :root {
+      --bg: #f3f4f6;
+      --bg-soft: #e5e7eb;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+      --text: #ffffff;
+      --muted: #cbd5f5;
+      --card: rgba(15, 23, 42, 0.8);
+      --border: rgba(148, 163, 184, 0.6);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+    }
+
+    /* 🔥 Background image */
+    body {
+      background: url("bg.png.png");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* हल्का डार्क ओवरले ताकि text साफ दिखे */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      z-index: -1;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0 16px;
+    }
+
+        .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e5edff;
+    }
+
+    .logo img {
+      height: 34px;         /* logo size */
+      width: auto;
+      display: block;
+    }
+
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.75);
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 12px rgba(34, 197, 94, 0.7);
+    }
+
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr);
+      gap: 24px;
+      align-items: center;
+      padding: 12px 0 24px;
+    }
+
+    .hero-left h1 {
+      font-size: clamp(2.1rem, 4vw, 2.8rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .hero-left h1 span {
+      color: #7fb7ff;
+    }
+
+    .hero-sub {
+      font-size: 0.95rem;
+      color: #e5edff;
+      max-width: 32rem;
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .hero-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tag-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: transparent;
+      color: var(--text);
+      transition: all 0.17s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0ea5e9);
+      color: #eff6ff;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .btn-outline {
+      border-color: rgba(148, 163, 184, 0.7);
+      background: rgba(15, 23, 42, 0.8);
+      color: #e5edff;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      background: rgba(37, 99, 235, 0.4);
+    }
+
+    .hero-right {
+      position: relative;
+    }
+
+    .hero-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 24px;
+      padding: 16px;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      box-shadow: 0 20px 60px rgba(15, 23, 42, 0.9);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-title {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .hero-preview {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #1d4ed8, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: #e5f0ff;
+      text-align: center;
+      padding: 10px;
+    }
+        .hero-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+
+
+    /* Sections */
+    section {
+      margin: 10px 0 24px;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .service-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      padding: 12px;
+    }
+
+    .service-title {
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .service-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--muted);
+      /* Pricing */
+.pricing-wrapper {
+  margin-top: 18px;
+}
+
+.pricing-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.pricing-title {
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.pricing-note {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+}
+
+.pricing-card {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 12px;
+  position: relative;
+  overflow: hidden;
+}
+
+.pricing-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.pricing-name {
+  font-size: 0.98rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.pricing-price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+.pricing-price span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.pricing-list {
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.pricing-list li::before {
+  content: "• ";
+  opacity: 0.8;
+}
+
+    }
+
+    /* Projects (Gallery) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 10px;
+    }
+
+    .project-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-thumb {
+      position: relative;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      background: #0f172a;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.03);
+    }
+
+    .project-body {
+      padding: 8px 10px 10px;
+    }
+
+    .project-name {
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+      color: #ffffff;
+    }
+
+    .project-type {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Modal for full image */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+        /* Payment Options Popup */
+    .payment-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 55;
+    }
+
+    .payment-modal.open {
+      display: flex;
+    }
+
+    .payment-modal-inner {
+      width: 100%;
+      max-width: 420px;
+      background: #020617;
+      border-radius: 18px;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.95);
+    }
+
+    .payment-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .payment-modal-title {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .payment-modal-close {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.2rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .payment-modal-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .payment-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .payment-option {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font-size: 0.85rem;
+    }
+
+    .payment-option-name {
+      font-weight: 500;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .payment-option-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .payment-option-price {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+
+    .modal.open {
+      display: flex;
+    }
+
+    .modal-inner {
+      max-width: 900px;
+      width: 100%;
+      max-height: 90vh;
+      background: #020617;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 12px;
+      background: #020617;
+    }
+
+    .modal-title {
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .modal-close {
+      border: none;
+      background: transparent;
+      color: #9ca3af;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .modal-content {
+      padding: 8px;
+      background: #020617;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Contact / CTA */
+    .contact-card {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1.6fr);
+      gap: 16px;
+      box-shadow: 0 12px 40px rgba(15, 23, 42, 0.8);
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .contact-label {
+      font-weight: 500;
+      color: #ffffff;
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .payment-box {
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 14px;
+      padding: 10px;
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .payment-box strong {
+      color: #ffffff;
+    }
+
+    footer {
+      padding: 12px 0 6px;
+      text-align: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Floating Chat Button */
+    .chat-fab {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      border-radius: 999px;
+      background: #2563eb;
+      padding: 9px 14px;
+      font-size: 0.85rem;
+      color: #eff6ff;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.8);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 40;
+    }
+
+    .chat-fab span {
+      font-size: 1.1rem;/* Responsive */
+
+    }
+
+    .chat-popup {
+      position: fixed;
+      right: 14px;
+      bottom: 56px;
+      width: 260px;
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      padding: 10px;
+      font-size: 0.8rem;
+      color: #1f2937;
+      display: none;
+      z-index: 40;
+      box-shadow: 0 15px 40px rgba(15, 23, 42, 0.9);
+    }
+
+    .chat-popup.open {
+      display: block;
+    }
+
+    .chat-popup-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      color: #111827;
+      font-size: 0.85rem;
+    }
+
+    .chat-popup-close {
+      border: none;
+      background: transparent;
+      color: #6b7280;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .chat-popup-actions {
+      margin-top: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .chat-popup-actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.9);
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .chat-popup-actions a:hover {
+      background: #eff6ff;
+      border-color: #2563eb;
+      color: #1d4ed8;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      /* Pricing cards inside section */
+      /* Pricing cards inside section */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pricing-card {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+
+.pricing-title {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.pricing-price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+.pricing-price span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.pricing-list {
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pricing-list li::before {
+  content: "• ";
+}
+
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.pricing-card {
+  background: rgba(15, 23, 42, 0.9);
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+
+.pricing-title {
+  font-size: 1rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.pricing-price {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #7dd3fc;
+  margin-bottom: 4px;
+}
+
+.pricing-price span {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.pricing-list {
+  list-style: none;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.pricing-list li::before {
+  content: "• ";
+}
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .contact-card {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay"></div>
+
+  <div class="container">
+      <header>
+      <div class="logo">
+        <img src="arfatx.png.png" alt="ArfatX Logo" />
+        <span>ArfatX</span>
+      </div>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        Available for freelance work
+      </div>
+    </header>
+
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-left">
+        <h1>
+          Hi, I'm <span>Arfat Shaikh</span><br />
+          Web Developer
+        </h1>
+        <p class="hero-sub">
+          I help businesses get more customers through professional websites.
+          Clean design, fast loading and mobile-friendly development — perfect
+          for local shops and small brands.
+        </p>
+        <div class="hero-tags">
+          <span class="tag-pill">Business Website</span>
+          <span class="tag-pill">Landing Page</span>
+          <span class="tag-pill">E-Commerce</span>
+        </div>
+        <div class="hero-actions">
+          <a
+            href="https://wa.me/917028425498?text=Hi%2C%20website%20ke%20baare%20me%20baat%20karna%20hai"
+            target="_blank"
+            class="btn btn-primary"
+          >
+            Chat on WhatsApp
+          </a>
+          <a href="#projects" class="btn btn-outline"> View Projects </a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-title">
+            <span>Portfolio Preview</span>
+            <span style="font-size: 0.75rem; color: var(--muted);"
+              >White & Blue Theme</span
+            >
+          </div>
+            <div class="hero-preview">
+            <img
+              src="landingpage.png.png"
+              alt="Landing Page Design Preview"
+              id="heroPreviewImg"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+        <!-- Services -->
+        <!-- Services -->
+    <section>
+      <h2 class="section-title">What I Do</h2>
+      <p class="section-sub">
+        Ready solutions for your business that can go live quickly.
+      </p>
+
+      <!-- Services list -->
+      <div class="services-grid">
+        <div class="service-card">
+          <h3 class="service-title">Business / Single Page Website</h3>
+          <p class="service-desc">
+            Local business, shops, salons, gyms, coaching classes etc. ke liye professional one-page website.
+          </p>
+          <div class="service-tags">
+            <span>Single page</span>
+            <span>Fast loading</span>
+            <span>Mobile friendly</span>
+          </div>
+        </div>
+        
+
+        <div class="service-card">
+          <h3 class="service-title">Landing Page</h3>
+          <p class="service-desc">
+            Ads, offers, course ya kisi ek service ke liye high-converting landing page.
+          </p>
+          <div class="service-tags">
+            <span>Lead capture</span>
+            <span>WhatsApp CTA</span>
+            <span>Ad friendly</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <h3 class="service-title">E-commerce Style</h3>
+          <p class="service-desc">
+            Simple product listing + enquiry / WhatsApp order ke saath basic e-commerce style layout.
+          </p>
+          <div class="service-tags">
+            <span>Product list</span>
+            <span>Categories</span>
+            <span>WhatsApp orders</span>
+          </div>
+        </div>
+
+        <div class="service-card">
+          <h3 class="service-title">Portfolio Website</h3>
+          <p class="service-desc">
+            Freelancers, students & creators ke liye clean personal portfolio (about + work + contact).
+          </p>
+          <div class="service-tags">
+            <span>About + projects</span>
+            <span>Gallery</span>
+            <span>Contact section</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing boxes -->
+      <div class="pricing-grid">
+     
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2 class="section-title">Featured Projects</h2>
+      <p class="section-sub">
+        Demo websites I have designed. Click any card to view a larger
+        screenshot.
+      </p>
+      <div class="projects-grid">
+        <div
+          class="project-card"
+          data-image="project1.jpg"
+          data-title="Gym Website"
+        >
+          <div class="project-thumb">
+            <img src="gym.jpg.jpg" alt="Gym Website Demo" />
+          </div>
+          <div class="project-body">
+            <div class="project-name">Gym Website Demo</div>
+            <div class="project-type">Fitness / Local Business</div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-image="project2.jpg"
+          data-title="Salon Website"
+        >
+          <div class="project-thumb">
+            <img src="saloon.jpg.jpg" alt="Salon Website Demo" />
+          </div>
+          <div class="project-body">
+            <div class="project-name">Salon Website Demo</div>
+            <div class="project-type">Beauty / Services</div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-image="project3.jpg"
+          data-title="Coaching Website"
+        >
+          <div class="project-thumb">
+            <img src="coaching.jpg.jpg" alt="Coaching Website Demo" />
+          </div>
+          <div class="project-body">
+            <div class="project-name">Coaching Website Demo</div>
+            <div class="project-type">Education</div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-image="project4.jpg"
+          data-title="Restaurant Landing Page"
+        >
+          <div class="project-thumb">
+            <img src="resturant.jpg.jpg" alt="Restaurant Website Demo" />
+          </div>
+          <div class="project-body">
+            <div class="project-name">Restaurant Landing Page</div>
+            <div class="project-type">Food / Local</div>
+          </div>
+        </div>
+
+        <div
+          class="project-card"
+          data-image="project5.jpg"
+          data-title="Real Estate Website"
+        >
+          <div class="project-thumb">
+            <img src="real estate.jpg.jpg" alt="Real Estate Website Demo" />
+          </div>
+          <div class="project-body">
+            <div class="project-name">Real Estate Website</div>
+            <div class="project-type">Property Listings</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact / Payment -->
+    <section>
+      <h2 class="section-title">Contact & Payment</h2>
+      <p class="section-sub">
+        Contact me on WhatsApp, Telegram or direct call. Simple UPI / online
+        payment options are available.
+      </p>
+
+      <div class="contact-card">
+        <div>
+          <div class="contact-item">
+            <span class="contact-label">Mobile:</span>
+            <span>+91 7028425498</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">WhatsApp:</span>
+            <a
+              href="https://wa.me/917028425498?text=Hi%2C%20website%20ke%20baare%20me%20baat%20karna%20hai"
+              target="_blank"
+            >
+              Click to chat
+            </a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-label">Telegram:</span>
+            <a
+              href="https://t.me/ArfatX007"
+              target="_blank"
+            >
+              @ArfatX007
+            </a>
+          </div>
+          <div class="contact-actions">
+  <a class="btn btn-outline" href="tel:+917028425498">
+    Call Now
+  </a>
+  <!-- NEW: popup open karne wala button -->
+  <button class="btn btn-primary" type="button" id="paymentBtn">
+    See Payment Options
+  </button>
+</div>
+
+        </div>
+
+        <div id="payment">
+          <div class="payment-box">
+            <strong>Payment Instructions</strong>
+            <p style="margin-top: 4px;">
+              Requirements final hone ke baad aap direct UPI se payment kar sakte
+              hain. Pehle WhatsApp / Telegram par details final kar lein.
+            </p>
+            <p style="margin-top: 6px;">
+              UPI ID: <strong>7028425498@ibl</strong><br />
+            </p>
+            <!-- Direct UPI deep link -->
+            <a
+              href="upi://pay?pa=7028425498@ibl&pn=Arfat%20Shaikh&cu=INR"
+              class="btn btn-primary"
+              style="
+                margin-top: 8px;
+                width: 100%;
+                justify-content: center;
+                text-align: center;
+              "
+            >
+              Pay Now (UPI)
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Arfat Shaikh • Web Developer
+    </footer>
+  </div>
+    <!-- Payment Options Modal -->
+  <div class="payment-modal" id="paymentModal">
+    <div class="payment-modal-inner">
+      <div class="payment-modal-header">
+        <div class="payment-modal-title">Website Packages</div>
+        <button class="payment-modal-close" id="paymentModalClose">&times;</button>
+      </div>
+
+      <p class="payment-modal-sub">
+        Package select karne ke baad neeche payment section me jaa kar UPI se pay kar sakte hain.
+      </p>
+
+      <div class="payment-options">
+        <div class="payment-option">
+          <div>
+            <div class="payment-option-name">Landing Page</div>
+            <div class="payment-option-note">Single marketing page</div>
+          </div>
+          <div class="payment-option-price">₹3,500</div>
+        </div>
+
+        <div class="payment-option">
+          <div>
+            <div class="payment-option-name">Single Page Website</div>
+            <div class="payment-option-note">Business / one-page site</div>
+          </div>
+          <div class="payment-option-price">₹15,000</div>
+        </div>
+
+        <div class="payment-option">
+          <div>
+            <div class="payment-option-name">Multipage Website</div>
+            <div class="payment-option-note">5+ pages, full website</div>
+          </div>
+          <div class="payment-option-price">₹25,000</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Image Modal -->
+  <div class="modal" id="imageModal">
+    <div class="modal-inner">
+      <div class="modal-header">
+        <div class="modal-title" id="modalTitle">Project Preview</div>
+        <button class="modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="modal-content">
+        <img id="modalImage" src="" alt="Project Preview" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Simple Chat widget -->
+  <button class="chat-fab" id="chatFab">
+    <span>💬</span>
+    Chat
+  </button>
+  <div class="chat-popup" id="chatPopup">
+    <div class="chat-popup-header">
+      <span>Chat Options</span>
+      <button class="chat-popup-close" id="chatPopupClose">&times;</button>
+    </div>
+    <p>
+      You can chat with me directly:
+    </p>
+    <div class="chat-popup-actions">
+      <a
+        href="https://wa.me/917028425498?text=Hi%2C%20portfolio%20website%20se%20contact%20kar%20raha%20hoon"
+        target="_blank"
+      >
+        WhatsApp Chat
+      </a>
+      <a
+        href="https://t.me/ArfatX007"
+        target="_blank"
+      >
+        Telegram Chat
+      </a>
+    </div>
+  </div>
+
+  <script>
+  // year set
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // PROJECT IMAGE MODAL – thumbnail wali image se hi src lo
+  const modal = document.getElementById("imageModal");
+  const modalImage = document.getElementById("modalImage");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalClose = document.getElementById("modalClose");
+
+  document.querySelectorAll(".project-card").forEach((card) => {
+    card.addEventListener("click", () => {
+      const imgEl = card.querySelector("img"); // card ke andar jo image hai
+      const titleAttr = card.getAttribute("data-title");
+      const titleText = card.querySelector(".project-name")?.textContent?.trim();
+
+      // Jis image ko card me dikhaya hai, wahi modal me bhi dikhao
+      modalImage.src = imgEl ? imgEl.src : "";
+      modalTitle.textContent = titleAttr || titleText || "Project Preview";
+
+      modal.classList.add("open");
+    });
+  });
+    // HERO PREVIEW IMAGE => same modal me open
+  const heroPreviewImg = document.getElementById("heroPreviewImg");
+
+  if (heroPreviewImg) {
+    heroPreviewImg.addEventListener("click", () => {
+      modalImage.src = heroPreviewImg.src;
+      modalTitle.textContent = "Landing Page Preview";
+      modal.classList.add("open");
+    });
+  }
+
+
+  modalClose.addEventListener("click", () => {
+    modal.classList.remove("open");
+    modalImage.src = "";
+  });
+
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+      modal.classList.remove("open");
+      modalImage.src = "";
+    }
+  });
+
+  // Chat popup logic
+  const chatFab = document.getElementById("chatFab");
+  const chatPopup = document.getElementById("chatPopup");
+  const chatPopupClose = document.getElementById("chatPopupClose");
+
+  chatFab.addEventListener("click", () => {
+    chatPopup.classList.toggle("open");
+  });
+
+  chatPopupClose.addEventListener("click", () => {
+    chatPopup.classList.remove("open");
+  });
+    // Payment options popup logic
+  const paymentBtn = document.getElementById("paymentBtn");
+  const paymentModal = document.getElementById("paymentModal");
+  const paymentModalClose = document.getElementById("paymentModalClose");
+
+  if (paymentBtn && paymentModal && paymentModalClose) {
+    paymentBtn.addEventListener("click", () => {
+      paymentModal.classList.add("open");
+    });
+
+    paymentModalClose.addEventListener("click", () => {
+      paymentModal.classList.remove("open");
+    });
+
+    // Background pe click kare to bhi band ho
+    paymentModal.addEventListener("click", (e) => {
+      if (e.target === paymentModal) {
+        paymentModal.classList.remove("open");
+      }
+    });
+  }
+
+</script>
+
+</body>
+</html>
